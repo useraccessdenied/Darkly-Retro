@@ -1,12 +1,12 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/c768e2b8-692f-4179-ab01-5a7197e3cc8a">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/5c17d5b2-910c-486b-890b-3cf63801d490">
-  <img height="72pt" alt="Darkly" src="https://github.com/user-attachments/assets/5c17d5b2-910c-486b-890b-3cf63801d490" />
+  <img height="72pt" alt="Mojave" src="https://github.com/user-attachments/assets/5c17d5b2-910c-486b-890b-3cf63801d490" />
 </picture>
 <br>
 <br>
 
-![Darkly](https://github.com/user-attachments/assets/624352f7-ac29-46e4-b2e8-bb7df3ecb7ed)
+![Mojave](https://github.com/user-attachments/assets/624352f7-ac29-46e4-b2e8-bb7df3ecb7ed)
 
 Forked from the ***lightly*** theme, this style brings a fresh and unique look to your applications
 
@@ -30,13 +30,13 @@ Color Scheme
 
 ### GTK style
 
-<https://github.com/wrymt/darkly-gtk>
+<https://github.com/wrymt/mojave-gtk>
 
 ***
 
 ### Firefox theme
 
-<https://github.com/Bali10050/darkly-firefox>
+<https://github.com/Bali10050/mojave-firefox>
 
 ***
 ***
@@ -45,14 +45,14 @@ Color Scheme
 
 Under development, looking for contributors
 
-<https://github.com/Bali10050/qqc2-darkly-style>
+<https://github.com/Bali10050/qqc2-mojave-style>
 
 ***
 
 ***
 ### Reddit community
 
-https://www.reddit.com/r/darklyStyle/
+https://www.reddit.com/r/mojaveStyle/
 
 ***
 
@@ -66,28 +66,28 @@ https://www.reddit.com/r/darklyStyle/
 
 Install from the Copr:
 
-<https://copr.fedorainfracloud.org/coprs/deltacopy/darkly/>
+<https://copr.fedorainfracloud.org/coprs/deltacopy/mojave/>
 
 Or install from the [Terra Repository](https://terrapkg.com/):
 
-<https://github.com/terrapkg/packages/blob/frawhide/anda/themes/darkly/darkly.spec>
+<https://github.com/terrapkg/packages/blob/frawhide/anda/themes/mojave/mojave.spec>
 
 #### AUR
 
-<https://aur.archlinux.org/packages/darkly>
+<https://aur.archlinux.org/packages/mojave>
 
-<https://aur.archlinux.org/packages/darkly-bin>
+<https://aur.archlinux.org/packages/mojave-bin>
 
 #### Pre-built packages
 
-<https://github.com/Bali10050/Darkly/releases>
+<https://github.com/Bali10050/Mojave/releases>
 
 ***
 #### Solus
 Thanks to @Hurican-Solas
 
 ```
-sudo eopkg install darkly
+sudo eopkg install mojave
 ```
 
 
@@ -100,30 +100,30 @@ sudo eopkg install darkly
 > [!NOTE]
 > A script called `install.sh` is now available which both builds and installs this application style.
 
-`./install.sh` will remove if existing, build and install Darkly using both QT5/QT6 dependencies.
+`./install.sh` will remove if existing, build and install Mojave using both QT5/QT6 dependencies.
 
 `./install.sh QT5` will build & install using only QT5/KF5 dependencies.
 
 `./install.sh QT6` will build & install using only QT6/KF6 dependencies.
 
-`./install.sh remove` will remove Darkly.
+`./install.sh remove` will remove Mojave.
 
 ***
 
 ### Flatpak
 
-Due to flatpak's [restriction on file system access](https://docs.flatpak.org/en/latest/sandbox-permissions.html) (in short no access to system libraries, /dev, etc), Darkly flatpak bundle is only an extension of KDE runtime.
+Due to flatpak's [restriction on file system access](https://docs.flatpak.org/en/latest/sandbox-permissions.html) (in short no access to system libraries, /dev, etc), Mojave flatpak bundle is only an extension of KDE runtime.
 
 **Important (primarily) for users of immutable distros!**\
-Darkly won't show as an option in `System settings > Theme > Application styles` without system installation. 
+Mojave won't show as an option in `System settings > Theme > Application styles` without system installation. 
 
-Also, both Darkly runtime version and the KDE runtime version must match (if they don't match, the app won't use Darkly)
+Also, both Mojave runtime version and the KDE runtime version must match (if they don't match, the app won't use Mojave)
 
-This brings some untentended behaviour (for any application style, not Darkly in particular), for example:
+This brings some untentended behaviour (for any application style, not Mojave in particular), for example:
 - Changing color scheme partly applies for QWidget apps (not at all for QML-based)
 - Changing application style doesn't apply until the app is restarted
 
-[Manifests](https://github.com/Bali10050/Darkly/tree/main/flatpak) should have the latest versions of KDE Runtime and SDK. 
+[Manifests](https://github.com/Bali10050/Mojave/tree/main/flatpak) should have the latest versions of KDE Runtime and SDK. 
 
 Change the version accordingly. (you can find the version of runtime for each app by running `flatpak list --app --columns=app,runtime`)
 
@@ -133,40 +133,40 @@ Flatpak manifests can be found inside the flatpak directory.
 
 #### QT5 Build with:
 ```
-org.flatpak.Builder flatpak-build --repo=local --force-clean --ccache flatpak/org.kde.KStyle.Darkly5.json
+org.flatpak.Builder flatpak-build --repo=local --force-clean --ccache flatpak/org.kde.KStyle.Mojave5.json
 ```
 
 #### QT6.9 Build with:
 ```
-org.flatpak.Builder flatpak-build --repo=local --force-clean --ccache flatpak/org.kde.KStyle.Darkly6.9.json
+org.flatpak.Builder flatpak-build --repo=local --force-clean --ccache flatpak/org.kde.KStyle.Mojave6.9.json
 ```
 
 #### QT6.10 Build with:
 ```
-org.flatpak.Builder flatpak-build --repo=local --force-clean --ccache flatpak/org.kde.KStyle.Darkly6.10.json
+org.flatpak.Builder flatpak-build --repo=local --force-clean --ccache flatpak/org.kde.KStyle.Mojave6.10.json
 ```
 
 #### Bundle with:
 ```
-flatpak build-bundle local/ darkly.flatpak runtime/org.kde.KStyle.Darkly/x86_64/<runtime_version>
+flatpak build-bundle local/ mojave.flatpak runtime/org.kde.KStyle.Mojave/x86_64/<runtime_version>
 ```
 Where `<runtime_version>` can be either 5.15-24.08, 6.9 or 6.10
 
 #### Install with:
 
-`flatpak install darkly.flatpak`
+`flatpak install mojave.flatpak`
 
 
 ### Post installation steps:
 
-If you want to apply Darkly as the application style.
+If you want to apply Mojave as the application style.
 
 Adjust flatpak settings (via Flatseal or command)
 
-- Set environment variables: `QT_STYLE_OVERRIDE=Darkly` and `QT_QPA_PLATFORMTHEME=kde`
+- Set environment variables: `QT_STYLE_OVERRIDE=Mojave` and `QT_QPA_PLATFORMTHEME=kde`
 - `sudo flatpak override --env=QT_QPA_PLATFORMTHEME=kde` (`sudo` only applies for flatpaks in /var/lib/flatpak, otherwise use `--user` without sudo)
 
-- Allow filesystem access to `xdg-config/darklyrc:ro`
+- Allow filesystem access to `xdg-config/mojaverc:ro`
 
 ***
 
@@ -184,23 +184,23 @@ sudo emerge --ask --noreplace dev-build/cmake kde-frameworks/extra-cmake-modules
 ```
 
 ```
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 ./install.sh QT6
 ```
 
-Alternatively, use the ebuilds from the [Releases](https://github.com/Bali10050/Darkly/releases) page.
-Each release ships `darkly-<version>-gentoo-overlay.tar.gz` with two packages, Manifests included:
+Alternatively, use the ebuilds from the [Releases](https://github.com/Bali10050/Mojave/releases) page.
+Each release ships `mojave-<version>-gentoo-overlay.tar.gz` with two packages, Manifests included:
 
-- `x11-themes/darkly`: builds from source.
-- `x11-themes/darkly-bin`: installs the prebuilt `darkly-<version>-gentoo-x86_64.gpkg.tar` (amd64 only).
+- `x11-themes/mojave`: builds from source.
+- `x11-themes/mojave-bin`: installs the prebuilt `mojave-<version>-gentoo-x86_64.gpkg.tar` (amd64 only).
   It needs at least the Qt/KF6/Plasma versions it was built against, which are set at the top of the ebuild.
 
 ```
-sudo eselect repository create darkly
-sudo tar -xzf darkly-<version>-gentoo-overlay.tar.gz -C /var/db/repos/darkly
-echo 'x11-themes/darkly-bin ~amd64' | sudo tee /etc/portage/package.accept_keywords/darkly
-sudo emerge --ask x11-themes/darkly-bin    # or x11-themes/darkly to build from source
+sudo eselect repository create mojave
+sudo tar -xzf mojave-<version>-gentoo-overlay.tar.gz -C /var/db/repos/mojave
+echo 'x11-themes/mojave-bin ~amd64' | sudo tee /etc/portage/package.accept_keywords/mojave
+sudo emerge --ask x11-themes/mojave-bin    # or x11-themes/mojave to build from source
 ```
 
 The ebuild sources live in [`.github/assets/gentoo`](.github/assets/gentoo).
@@ -219,8 +219,8 @@ sudo xbps-install -Sy git extra-cmake-modules base-devel qt5-devel qt6-base-deve
 ```
 
 ```
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 ./install.sh
 ```
 
@@ -237,8 +237,8 @@ sudo pacman -S --needed cmake extra-cmake-modules kdecoration qt6-declarative kc
 ```
 
 ```
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 ./install.sh
 ```
 
@@ -260,8 +260,8 @@ sudo dnf install git cmake extra-cmake-modules "cmake(KDecoration3)" kwin-devel 
 ```
 
 ```
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 ./install.sh
 ```
 
@@ -286,8 +286,8 @@ sudo zypper in --no-recommends git ninja cmake kf6-extra-cmake-modules kf6-kconf
 ```
 
 ```
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 ./install.sh
 ```
 
@@ -310,8 +310,8 @@ sudo apt install git build-essential cmake kf6-extra-cmake-modules \
 ```
 
 ```
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 ./install.sh
 ```
 
@@ -334,8 +334,8 @@ sudo dnf install git cmake extra-cmake-modules "cmake(KDecoration3)" kwin-devel 
     "cmake(KF5KIO)" kf5-kpackage-devel kf5-kcmutils-devel qt5-qtquickcontrols2-devel \
     kf5-kirigami2-devel "cmake(KF5FrameworkIntegration)"
 
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 mkdir build
 cd build
 cmake -DCMAKE_INSTALL_PREFIX=$HOME/.local \
@@ -371,8 +371,8 @@ sudo apt-get install cmake build-essential libkf5config-dev libkdecorations3-dev
 ```
 
 ```
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 ./install.sh
 ```
 
@@ -380,25 +380,25 @@ cd Darkly
 
 #### <u>NixOS</u>
 
-To install Darkly on NixOS, add the following line to your nixos flake
+To install Mojave on NixOS, add the following line to your nixos flake
 ```nix
-environment.systemPackages = with pkgs; [ darkly-qt5 darkly ];
+environment.systemPackages = with pkgs; [ mojave-qt5 mojave ];
 qt.platformTheme = "qt5ct";
 ```
 For home-manager, add the following line
 ```nix
-qt.style.package = with pkgs; [ darkly-qt5 darkly ];
+qt.style.package = with pkgs; [ mojave-qt5 mojave ];
 qt.platformTheme.name = "qtct";
 ```
-To apply the theme, use qt5ct or qt6ct and select Darkly
+To apply the theme, use qt5ct or qt6ct and select Mojave
 
-If you want to compile Darkly from its source, do the following
-1. add `inputs.darkly.url = "github:Bali10050/Darkly";` to `flake.nix`
+If you want to compile Mojave from its source, do the following
+1. add `inputs.mojave.url = "github:Bali10050/Mojave";` to `flake.nix`
 
 2. use the following package names for home-manager or NixOS
 ```nix
-inputs.darkly.packages.${pkgs.system}.darkly-qt5
-inputs.darkly.packages.${pkgs.system}.darkly-qt6
+inputs.mojave.packages.${pkgs.system}.mojave-qt5
+inputs.mojave.packages.${pkgs.system}.mojave-qt6
 ```
 
 ---
@@ -412,8 +412,8 @@ doas apk add --virtual build-deps bash build-base clang21-extra-tools git cmake 
 ```
  
 ```
-git clone --single-branch --depth=1 https://github.com/Bali10050/Darkly.git
-cd Darkly
+git clone --single-branch --depth=1 https://github.com/Bali10050/Mojave.git
+cd Mojave
 ./install.sh
 ```
 

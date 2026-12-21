@@ -1,0 +1,6 @@
+File=mojave.kcfg
+ClassName=StyleConfigData
+NameSpace=Mojave
+Singleton=true
+Mutators=true
+GlobalEnums=true

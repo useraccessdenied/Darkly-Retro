@@ -1,0 +1,6 @@
+[Misc]
+Name=Mojave
+ConfigPage=kstyle_config/mojavestyleconfig
+Comment=Widget style for Qt Applications
+[KDE]
+WidgetStyle=Mojave

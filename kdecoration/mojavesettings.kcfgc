@@ -1,0 +1,6 @@
+File=mojavesettingsdata.kcfg
+ClassName=InternalSettings
+NameSpace=Mojave
+Singleton=false
+Mutators=true
+GlobalEnums=true

@@ -1,15 +1,15 @@
 # Maintainer: DeltaCopy <7x0bb03yq@mozmail.com>
-# Description: Builds Darkly from https://github.com/Bali10050/Darkly
+# Description: Builds Mojave from https://github.com/Bali10050/Mojave
 # Used inside Github Action workflow archlinux-ci
 # This package relies on Qt6 and KF6 build dependencies (Qt5 and KF5 dependencies are now dropped)
 
 # basic info
 dev="Bali10050"
-pkgname="darkly"
+pkgname="mojave"
 pkgver= # change this to match the name of the release tag you want to build from
 pkgrel=1
-pkgdesc="Bali10050's fork of Darkly (A modern style for qt applications)"
-url="https://github.com/$dev/Darkly"
+pkgdesc="Bali10050's fork of Mojave (A modern style for qt applications)"
+url="https://github.com/$dev/Mojave"
 arch=('x86_64' 'aarch64')
 license=("GPL-2.0-or-later")
 pkgdir="$srcdir/fakeinstall_kf6"
@@ -61,7 +61,7 @@ conflicts=(
     lightly-qt
     lightly-qt6
     lightly-qt6-bin
-    darkly
+    mojave
 )
 
 pkgver() {

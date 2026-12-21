@@ -7,13 +7,13 @@
             }
         ],
         "Category": "Plasma Theme",
-        "Description": "Made from the 'Nostrum - Future Retro', 'ChromeOS Plasma', 'Breeze' and the 'Andromeda Plasma' themes, this style should match perfectly with the 'Darkly' application and window style.",
+        "Description": "Made from the 'Nostrum - Future Retro', 'ChromeOS Plasma', 'Breeze' and the 'Andromeda Plasma' themes, this style should match perfectly with the 'Mojave' application and window style.",
         "EnabledByDefault": true,
-        "Id": "darkly",
+        "Id": "mojave",
         "License": "GPLv2",
-        "Name": "Darkly",
+        "Name": "Mojave",
         "Version": "@PROJECT_VERSION@",
-        "Website": "https://github.com/Bali10050/Darkly"
+        "Website": "https://github.com/Bali10050/Mojave"
     },
     "X-Plasma-API": "5.0"
 }

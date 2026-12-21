@@ -1,2 +1,2 @@
-install(FILES Darkly.colors
+install(FILES Mojave.colors
         DESTINATION ${KDE_INSTALL_DATADIR}/color-schemes/)

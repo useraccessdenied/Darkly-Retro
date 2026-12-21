@@ -1,8 +1,8 @@
 # Gentoo
-# Build Darkly from release tag with the in-repo ebuild and publish:
-#   - darkly-<version>-gentoo-x86_64.gpkg.tar      (the binary package)
-#   - darkly-<version>-gentoo-overlay.tar.gz       (x11-themes/darkly + x11-themes/darkly-bin, with Manifests)
-# Dependencies come from Gentoo's official binhost, so only Darkly itself is compiled.
+# Build Mojave from release tag with the in-repo ebuild and publish:
+#   - mojave-<version>-gentoo-x86_64.gpkg.tar      (the binary package)
+#   - mojave-<version>-gentoo-overlay.tar.gz       (x11-themes/mojave + x11-themes/mojave-bin, with Manifests)
+# Dependencies come from Gentoo's official binhost, so only Mojave itself is compiled.
 
 on:
   workflow_call:
@@ -15,7 +15,7 @@ on:
         type: string
 env:
   ASSETS: $GITHUB_WORKSPACE/.github/assets/gentoo
-  OVERLAY: /var/db/repos/darkly
+  OVERLAY: /var/db/repos/mojave
   PROFILE: default/linux/amd64/23.0/desktop/plasma
 jobs:
   build:
@@ -47,40 +47,40 @@ jobs:
           ACCEPT_LICENSE="*"
           EOF
           getuto
-          # Local overlay holding the Darkly ebuilds
+          # Local overlay holding the Mojave ebuilds
           mkdir -p ${{ env.OVERLAY }}/{profiles,metadata} /etc/portage/repos.conf
-          echo darkly > ${{ env.OVERLAY }}/profiles/repo_name
+          echo mojave > ${{ env.OVERLAY }}/profiles/repo_name
           printf 'masters = gentoo\nthin-manifests = true\n' > ${{ env.OVERLAY }}/metadata/layout.conf
-          printf '[darkly]\nlocation = %s\n' ${{ env.OVERLAY }} > /etc/portage/repos.conf/darkly.conf
+          printf '[mojave]\nlocation = %s\n' ${{ env.OVERLAY }} > /etc/portage/repos.conf/mojave.conf
           mkdir -p /etc/portage/package.accept_keywords
-          echo 'x11-themes/darkly*' > /etc/portage/package.accept_keywords/darkly
+          echo 'x11-themes/mojave*' > /etc/portage/package.accept_keywords/mojave
       - name: Add ebuilds to overlay
         run: |
           v=${{ inputs.version }}
-          mkdir -p ${{ env.OVERLAY }}/x11-themes/{darkly,darkly-bin}
-          cp ${{ env.ASSETS }}/x11-themes/darkly/metadata.xml ${{ env.OVERLAY }}/x11-themes/darkly/
-          cp ${{ env.ASSETS }}/x11-themes/darkly/darkly-9999.ebuild ${{ env.OVERLAY }}/x11-themes/darkly/darkly-$v.ebuild
-          cp ${{ env.ASSETS }}/x11-themes/darkly-bin/metadata.xml ${{ env.OVERLAY }}/x11-themes/darkly-bin/
-          cp ${{ env.ASSETS }}/x11-themes/darkly-bin/darkly-bin-*.ebuild ${{ env.OVERLAY }}/x11-themes/darkly-bin/darkly-bin-$v.ebuild
+          mkdir -p ${{ env.OVERLAY }}/x11-themes/{mojave,mojave-bin}
+          cp ${{ env.ASSETS }}/x11-themes/mojave/metadata.xml ${{ env.OVERLAY }}/x11-themes/mojave/
+          cp ${{ env.ASSETS }}/x11-themes/mojave/mojave-9999.ebuild ${{ env.OVERLAY }}/x11-themes/mojave/mojave-$v.ebuild
+          cp ${{ env.ASSETS }}/x11-themes/mojave-bin/metadata.xml ${{ env.OVERLAY }}/x11-themes/mojave-bin/
+          cp ${{ env.ASSETS }}/x11-themes/mojave-bin/mojave-bin-*.ebuild ${{ env.OVERLAY }}/x11-themes/mojave-bin/mojave-bin-$v.ebuild
           # Use the cached release tarball (same bytes as the GitHub tag archive) as the distfile
-          cp ${{ inputs.cache-file-path }} /var/cache/distfiles/darkly-$v.tar.gz
-          ebuild ${{ env.OVERLAY }}/x11-themes/darkly/darkly-$v.ebuild manifest
+          cp ${{ inputs.cache-file-path }} /var/cache/distfiles/mojave-$v.tar.gz
+          ebuild ${{ env.OVERLAY }}/x11-themes/mojave/mojave-$v.ebuild manifest
       - name: Install dependencies
         # --changed-use: the stage3 packages were built for the default profile. Without it, Portage can keep the
         # preinstalled zlib[-minizip] and ask for minizip-ng[compat] instead of reinstalling zlib[minizip]
-        run: emerge --oneshot --onlydeps --with-bdeps=y --changed-use x11-themes/darkly
+        run: emerge --oneshot --onlydeps --with-bdeps=y --changed-use x11-themes/mojave
       - name: Build binary package
         run: |
           v=${{ inputs.version }}
           # Portage verifies every package it creates, and this one is unsigned, so don't require a signature here.
           # Packages from the official binhost are still verified (verify-signature in binrepos.conf)
-          FEATURES="-binpkg-request-signature" emerge --oneshot --buildpkgonly x11-themes/darkly
-          gpkg=$(find /var/cache/binpkgs/x11-themes/darkly -name "darkly-$v*.gpkg.tar" | head -n1)
+          FEATURES="-binpkg-request-signature" emerge --oneshot --buildpkgonly x11-themes/mojave
+          gpkg=$(find /var/cache/binpkgs/x11-themes/mojave -name "mojave-$v*.gpkg.tar" | head -n1)
           test -n "$gpkg" || { echo "gpkg not found"; exit 1; }
-          publish_filename=darkly-$v-gentoo-x86_64.gpkg.tar
+          publish_filename=mojave-$v-gentoo-x86_64.gpkg.tar
           cp "$gpkg" $GITHUB_WORKSPACE/$publish_filename
           echo "GPKG=$publish_filename" >> "$GITHUB_ENV"
-      - name: Pin darkly-bin to the versions it was built against
+      - name: Pin mojave-bin to the versions it was built against
         run: |
           v=${{ inputs.version }}
           majmin() { portageq best_version / "$1" | sed -E 's/.*-([0-9]+\.[0-9]+)(\.[0-9]+)*(-r[0-9]+)?$/\1/'; }
@@ -88,18 +88,18 @@ jobs:
           KFMIN=$(majmin kde-frameworks/kcoreaddons:6)
           PLASMAMIN=$(majmin kde-plasma/kdecoration:6)
           echo "Qt $QTMIN | KF $KFMIN | Plasma $PLASMAMIN"
-          bin=${{ env.OVERLAY }}/x11-themes/darkly-bin/darkly-bin-$v.ebuild
+          bin=${{ env.OVERLAY }}/x11-themes/mojave-bin/mojave-bin-$v.ebuild
           sed -i -e "s/^QTMIN=.*/QTMIN=$QTMIN/" -e "s/^KFMIN=.*/KFMIN=$KFMIN/" -e "s/^PLASMAMIN=.*/PLASMAMIN=$PLASMAMIN/" $bin
           cp $GITHUB_WORKSPACE/${{ env.GPKG }} /var/cache/distfiles/
           ebuild $bin manifest
-      - name: Verify darkly-bin installs from the built gpkg
+      - name: Verify mojave-bin installs from the built gpkg
         run: |
-          emerge --oneshot x11-themes/darkly-bin
-          test -f /usr/lib64/qt6/plugins/styles/darkly6.so
-          test -f /usr/lib64/qt6/plugins/org.kde.kdecoration3/org.kde.darkly.so
+          emerge --oneshot x11-themes/mojave-bin
+          test -f /usr/lib64/qt6/plugins/styles/mojave6.so
+          test -f /usr/lib64/qt6/plugins/org.kde.kdecoration3/org.kde.mojave.so
       - name: Pack overlay
         run: |
-          publish_filename=darkly-${{ inputs.version }}-gentoo-overlay.tar.gz
+          publish_filename=mojave-${{ inputs.version }}-gentoo-overlay.tar.gz
           tar -C ${{ env.OVERLAY }} -czf $GITHUB_WORKSPACE/$publish_filename x11-themes
           echo "OVERLAY_TARBALL=$publish_filename" >> "$GITHUB_ENV"
       - name: Upload gpkg
