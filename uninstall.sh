@@ -3,8 +3,8 @@
 styles=(
     "lightly"
     "Lightly"
-    "Darkly"
-    "darkly"
+    "Win10"
+    "win10"
 )
 
 test $(whoami) != "root" && echo "[ERROR]: This script needs sudo access to remove files." && exit 1

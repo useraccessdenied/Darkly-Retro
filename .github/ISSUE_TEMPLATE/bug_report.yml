@@ -16,11 +16,11 @@ body:
     validations:
       required: true
   - type: textarea
-    id: version-darkly-release
+    id: version-win10-release
     attributes:
-      label: Darkly theme version
-      description: State the Darkly theme version where you are encountering an issue.
-      placeholder: ".e.g. darkly 0.5.25"
+      label: Win10 theme version
+      description: State the Win10 theme version where you are encountering an issue.
+      placeholder: ".e.g. win10 0.5.25"
     validations:
       required: true
   - type: textarea

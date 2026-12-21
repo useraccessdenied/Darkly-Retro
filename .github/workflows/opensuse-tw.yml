@@ -1,5 +1,5 @@
 # openSUSE Tumbleweed
-# Build Darkly from release tag and publish .rpm package
+# Build Win10 from release tag and publish .rpm package
 
 on:
   workflow_call:
@@ -34,18 +34,18 @@ jobs:
       - name: Build source
         run: |
           cmake_opts=(
-            -B Darkly-${{ inputs.version }}/build
-            -S Darkly-${{ inputs.version }}
+            -B Win10-${{ inputs.version }}/build
+            -S Win10-${{ inputs.version }}
             -DBUILD_RPMS=ON
           )
           echo "${cmake_opts[@]}"
-          cmake "${cmake_opts[@]}" && cmake --build Darkly-${{ inputs.version }}/build -j$(nproc) && echo "Build completed!" || echo "Build failed!" || exit 1
+          cmake "${cmake_opts[@]}" && cmake --build Win10-${{ inputs.version }}/build -j$(nproc) && echo "Build completed!" || echo "Build failed!" || exit 1
       - name: Build RPM package
         id: step_build
         run: |
-          cd Darkly-${{ inputs.version }}/build; cpack -G RPM -V -DCPACK_THREADS=$(nproc)
-          artifact=$GITHUB_WORKSPACE/Darkly-${{ inputs.version }}/packages/darkly-${{ inputs.version }}.x86_64.rpm
-          publish_filename=darkly-${{ inputs.version }}.openSUSE-tumbleweed.x86_64.rpm
+          cd Win10-${{ inputs.version }}/build; cpack -G RPM -V -DCPACK_THREADS=$(nproc)
+          artifact=$GITHUB_WORKSPACE/Win10-${{ inputs.version }}/packages/win10-${{ inputs.version }}.x86_64.rpm
+          publish_filename=win10-${{ inputs.version }}.openSUSE-tumbleweed.x86_64.rpm
           echo "Moving file to $GITHUB_WORKSPACE/$publish_filename"
           mv $artifact $GITHUB_WORKSPACE/$publish_filename
           echo "ARTIFACT=$publish_filename" >> "$GITHUB_ENV"

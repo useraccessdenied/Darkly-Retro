@@ -1,0 +1,6 @@
+File=win10settingsdata.kcfg
+ClassName=InternalSettings
+NameSpace=Win10
+Singleton=false
+Mutators=true
+GlobalEnums=true

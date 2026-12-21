@@ -1,0 +1,6 @@
+File=win10.kcfg
+ClassName=StyleConfigData
+NameSpace=Win10
+Singleton=true
+Mutators=true
+GlobalEnums=true

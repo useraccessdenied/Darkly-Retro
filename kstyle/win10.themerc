@@ -1,0 +1,6 @@
+[Misc]
+Name=Win10
+ConfigPage=kstyle_config/win10styleconfig
+Comment=Widget style for Qt Applications
+[KDE]
+WidgetStyle=Win10

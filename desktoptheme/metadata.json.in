@@ -7,13 +7,13 @@
             }
         ],
         "Category": "Plasma Theme",
-        "Description": "Made from the 'Nostrum - Future Retro', 'ChromeOS Plasma', 'Breeze' and the 'Andromeda Plasma' themes, this style should match perfectly with the 'Darkly' application and window style.",
+        "Description": "Made from the 'Nostrum - Future Retro', 'ChromeOS Plasma', 'Breeze' and the 'Andromeda Plasma' themes, this style should match perfectly with the 'Win10' application and window style.",
         "EnabledByDefault": true,
-        "Id": "darkly",
+        "Id": "win10",
         "License": "GPLv2",
-        "Name": "Darkly",
+        "Name": "Win10",
         "Version": "@PROJECT_VERSION@",
-        "Website": "https://github.com/Bali10050/Darkly"
+        "Website": "https://github.com/Bali10050/Win10"
     },
     "X-Plasma-API": "5.0"
 }

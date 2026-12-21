@@ -1,7 +1,7 @@
 # KDE Neon
 # Requires a custom docker container
 # The Dockerfile is inside .github/assets/docker/kde-neon
-# Build Darkly from release tag and publish .deb package
+# Build Win10 from release tag and publish .deb package
 
 on:
   workflow_call:
@@ -15,7 +15,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    container: deltacopy/darkly-kde-neon:0.2
+    container: deltacopy/win10-kde-neon:0.2
     defaults:
       run:
         shell: bash
@@ -48,11 +48,11 @@ jobs:
       - name: Extract release tarball
         run: |
           tar xvf ${{ inputs.cache-file-path }}
-      - name: Build Darkly
+      - name: Build Win10
         run: |
           cmake_opts=(
-           -B Darkly-${{ inputs.version }}/build
-           -S Darkly-${{ inputs.version }}
+           -B Win10-${{ inputs.version }}/build
+           -S Win10-${{ inputs.version }}
            -DBUILD_DEBS=ON
            )
            # The floating titlebar effect only compiles with KWin 6.7 or newer
@@ -63,13 +63,13 @@ jobs:
              cmake_opts+=(-DWITH_KWIN_EFFECT=OFF)
            fi
            echo "${cmake_opts[@]}"
-           cmake "${cmake_opts[@]}" && cmake --build Darkly-${{ inputs.version }}/build -j$(nproc) && echo "Build completed!" || echo "Build failed!" || exit 1
+           cmake "${cmake_opts[@]}" && cmake --build Win10-${{ inputs.version }}/build -j$(nproc) && echo "Build completed!" || echo "Build failed!" || exit 1
       - name: Build DEB
         id: step_build
         run: |
-          cd Darkly-${{ inputs.version }}/build; cpack -G DEB -V -DCPACK_THREADS=$(nproc)
-          artifact=$GITHUB_WORKSPACE/Darkly-${{ inputs.version }}/packages/darkly-${{ inputs.version }}_amd64.deb
-          publish_filename=darkly-${{ inputs.version }}_kdeneon_amd64.deb
+          cd Win10-${{ inputs.version }}/build; cpack -G DEB -V -DCPACK_THREADS=$(nproc)
+          artifact=$GITHUB_WORKSPACE/Win10-${{ inputs.version }}/packages/win10-${{ inputs.version }}_amd64.deb
+          publish_filename=win10-${{ inputs.version }}_kdeneon_amd64.deb
           echo "Moving file to $GITHUB_WORKSPACE/$publish_filename"
           mv $artifact $GITHUB_WORKSPACE/$publish_filename
           echo "ARTIFACT=$publish_filename" >> "$GITHUB_ENV"
