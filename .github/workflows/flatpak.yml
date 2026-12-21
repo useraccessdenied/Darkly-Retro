@@ -49,33 +49,33 @@ jobs:
           sudo flatpak install org.kde.Platform/x86_64/${{ env.QT6_11_RUNTIME_VERSION }} -y
       - name: Flatpak update manifests
         run: |
-          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly5.json > org.kde.KStyle.Darkly5.json
-          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.9.json > org.kde.KStyle.Darkly6.9.json
-          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.10.json > org.kde.KStyle.Darkly6.10.json
-          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Darkly-${{inputs.version}}/flatpak/org.kde.KStyle.Darkly6.11.json > org.kde.KStyle.Darkly6.11.json
+          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Aero-${{inputs.version}}/flatpak/org.kde.KStyle.Aero5.json > org.kde.KStyle.Aero5.json
+          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Aero-${{inputs.version}}/flatpak/org.kde.KStyle.Aero6.9.json > org.kde.KStyle.Aero6.9.json
+          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Aero-${{inputs.version}}/flatpak/org.kde.KStyle.Aero6.10.json > org.kde.KStyle.Aero6.10.json
+          sed 's/$RELEASE_VERSION/${{ inputs.version }}/g' Aero-${{inputs.version}}/flatpak/org.kde.KStyle.Aero6.11.json > org.kde.KStyle.Aero6.11.json
       - name: Flatpak build & bundle - QT5
         run: |
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Darkly5.json
-          sudo flatpak build-bundle local/ darkly-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT5_RUNTIME_VERSION }}
+          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Aero5.json
+          sudo flatpak build-bundle local/ aero-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Aero/x86_64/${{ env.QT5_RUNTIME_VERSION }}
       - name: Flatpak build & bundle - QT6.9
         run: |
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Darkly6.9.json
-          sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_9_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_9_RUNTIME_VERSION }}
+          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Aero6.9.json
+          sudo flatpak build-bundle local/ aero-qt${{ env.QT6_9_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Aero/x86_64/${{ env.QT6_9_RUNTIME_VERSION }}
       - name: Flatpak build & bundle - QT6.10
         run: |
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Darkly6.10.json
-          sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_10_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_10_RUNTIME_VERSION }}
+          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Aero6.10.json
+          sudo flatpak build-bundle local/ aero-qt${{ env.QT6_10_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Aero/x86_64/${{ env.QT6_10_RUNTIME_VERSION }}
       - name: Flatpak build & bundle - QT6.11
         run: |
-          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Darkly6.11.json
-          sudo flatpak build-bundle local/ darkly-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Darkly/x86_64/${{ env.QT6_11_RUNTIME_VERSION }}
+          sudo flatpak-builder flatpak-build --repo=local --force-clean --ccache org.kde.KStyle.Aero6.11.json
+          sudo flatpak build-bundle local/ aero-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak runtime/org.kde.KStyle.Aero/x86_64/${{ env.QT6_11_RUNTIME_VERSION }}
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.1
         with:
-          name: darkly-flatpak
+          name: aero-flatpak
           path: |
-            darkly-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
-            darkly-qt${{ env.QT6_9_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
-            darkly-qt${{ env.QT6_10_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
-            darkly-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
+            aero-qt${{ env.QT5_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
+            aero-qt${{ env.QT6_9_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
+            aero-qt${{ env.QT6_10_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
+            aero-qt${{ env.QT6_11_RUNTIME_VERSION }}-${{ inputs.version }}-x86_64.flatpak
           retention-days: 1

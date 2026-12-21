@@ -9,7 +9,7 @@
 #include <QTest>
 #include <QWidget>
 
-#include "darklyopacity.h"
+#include "aeroopacity.h"
 
 class OpaqueInactiveWindowsTest : public QObject
 {
@@ -33,46 +33,46 @@ void OpaqueInactiveWindowsTest::initTestCase()
 
 void OpaqueInactiveWindowsTest::init()
 {
-    Darkly::StyleConfigData::self()->setDefaults();
+    Aero::StyleConfigData::self()->setDefaults();
 }
 
 void OpaqueInactiveWindowsTest::testDefaultIsOff()
 {
-    QCOMPARE(Darkly::StyleConfigData::opaqueInactiveWindows(), false);
+    QCOMPARE(Aero::StyleConfigData::opaqueInactiveWindows(), false);
 }
 
 void OpaqueInactiveWindowsTest::testDisabledKeepsOpacity()
 {
     QWidget window; // never shown, so never active
-    QCOMPARE(Darkly::effectiveOpacity(75, &window), 75);
+    QCOMPARE(Aero::effectiveOpacity(75, &window), 75);
 }
 
 void OpaqueInactiveWindowsTest::testInactiveWindowIsOpaque()
 {
-    Darkly::StyleConfigData::setOpaqueInactiveWindows(true);
+    Aero::StyleConfigData::setOpaqueInactiveWindows(true);
     QWidget window;
     QWidget child(&window);
-    QCOMPARE(Darkly::effectiveOpacity(75, &window), 100);
-    QCOMPARE(Darkly::effectiveOpacity(0, &child), 100);
+    QCOMPARE(Aero::effectiveOpacity(75, &window), 100);
+    QCOMPARE(Aero::effectiveOpacity(0, &child), 100);
 }
 
 void OpaqueInactiveWindowsTest::testActiveWindowKeepsOpacity()
 {
-    Darkly::StyleConfigData::setOpaqueInactiveWindows(true);
+    Aero::StyleConfigData::setOpaqueInactiveWindows(true);
     QWidget window;
     QWidget child(&window);
     window.show();
     window.activateWindow();
     if (!QTest::qWaitForWindowActive(&window))
         QSKIP("window activation is not supported by this platform");
-    QCOMPARE(Darkly::effectiveOpacity(75, &window), 75);
-    QCOMPARE(Darkly::effectiveOpacity(75, &child), 75);
+    QCOMPARE(Aero::effectiveOpacity(75, &window), 75);
+    QCOMPARE(Aero::effectiveOpacity(75, &child), 75);
 }
 
 void OpaqueInactiveWindowsTest::testNoWidgetKeepsOpacity()
 {
-    Darkly::StyleConfigData::setOpaqueInactiveWindows(true);
-    QCOMPARE(Darkly::effectiveOpacity(75, nullptr), 75);
+    Aero::StyleConfigData::setOpaqueInactiveWindows(true);
+    QCOMPARE(Aero::effectiveOpacity(75, nullptr), 75);
 }
 
 QTEST_MAIN(OpaqueInactiveWindowsTest)

@@ -2,61 +2,61 @@
 include_directories(
     animations
     debug
-    ${CMAKE_SOURCE_DIR}/libdarklycommon
-    ${CMAKE_BINARY_DIR}/libdarklycommon
+    ${CMAKE_SOURCE_DIR}/libaerocommon
+    ${CMAKE_BINARY_DIR}/libaerocommon
 )
 
 ################# configuration #################
-configure_file(config-darkly.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-darkly.h)
+configure_file(config-aero.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-aero.h)
 
 ########### next target ###############
-set(darkly_PART_SRCS
-    animations/darklyanimation.cpp
-    animations/darklyanimations.cpp
-    animations/darklyanimationdata.cpp
-    animations/darklybaseengine.cpp
-    animations/darklybusyindicatordata.cpp
-    animations/darklybusyindicatorengine.cpp
-    animations/darklydialdata.cpp
-    animations/darklydialengine.cpp
-    animations/darklyenabledata.cpp
-    animations/darklygenericdata.cpp
-    animations/darklyheaderviewdata.cpp
-    animations/darklyheaderviewengine.cpp
-    animations/darklyscrollbardata.cpp
-    animations/darklyscrollbarengine.cpp
-    animations/darklyspinboxengine.cpp
-    animations/darklyspinboxdata.cpp
-    animations/darklystackedwidgetdata.cpp
-    animations/darklystackedwidgetengine.cpp
-    animations/darklytabbarengine.cpp
-    animations/darklytabbardata.cpp
-    animations/darklytoolboxengine.cpp
-    animations/darklytransitiondata.cpp
-    animations/darklytransitionwidget.cpp
-    animations/darklywidgetstateengine.cpp
-    animations/darklywidgetstatedata.cpp
-    debug/darklywidgetexplorer.cpp
-    darklyaddeventfilter.cpp
-    darklyblurhelper.cpp
-    darklyframeshadow.cpp
-    darklyhelper.cpp
-    darklymdiwindowshadow.cpp
-    darklymnemonics.cpp
-    darklypropertynames.cpp
-    darklyshadowhelper.cpp
-    darklysplitterproxy.cpp
-    darklystyle.cpp
-    darklystyleplugin.cpp
-    darklytileset.cpp
-    darklywindowmanager.cpp
-    darklytoolsareamanager.cpp
+set(aero_PART_SRCS
+    animations/aeroanimation.cpp
+    animations/aeroanimations.cpp
+    animations/aeroanimationdata.cpp
+    animations/aerobaseengine.cpp
+    animations/aerobusyindicatordata.cpp
+    animations/aerobusyindicatorengine.cpp
+    animations/aerodialdata.cpp
+    animations/aerodialengine.cpp
+    animations/aeroenabledata.cpp
+    animations/aerogenericdata.cpp
+    animations/aeroheaderviewdata.cpp
+    animations/aeroheaderviewengine.cpp
+    animations/aeroscrollbardata.cpp
+    animations/aeroscrollbarengine.cpp
+    animations/aerospinboxengine.cpp
+    animations/aerospinboxdata.cpp
+    animations/aerostackedwidgetdata.cpp
+    animations/aerostackedwidgetengine.cpp
+    animations/aerotabbarengine.cpp
+    animations/aerotabbardata.cpp
+    animations/aerotoolboxengine.cpp
+    animations/aerotransitiondata.cpp
+    animations/aerotransitionwidget.cpp
+    animations/aerowidgetstateengine.cpp
+    animations/aerowidgetstatedata.cpp
+    debug/aerowidgetexplorer.cpp
+    aeroaddeventfilter.cpp
+    aeroblurhelper.cpp
+    aeroframeshadow.cpp
+    aerohelper.cpp
+    aeromdiwindowshadow.cpp
+    aeromnemonics.cpp
+    aeropropertynames.cpp
+    aeroshadowhelper.cpp
+    aerosplitterproxy.cpp
+    aerostyle.cpp
+    aerostyleplugin.cpp
+    aerotileset.cpp
+    aerowindowmanager.cpp
+    aerotoolsareamanager.cpp
 )
 
-kconfig_add_kcfg_files(darkly_PART_SRCS ../kdecoration/darklysettings.kcfgc)
-kconfig_add_kcfg_files(darkly_PART_SRCS darklystyleconfigdata.kcfgc)
+kconfig_add_kcfg_files(aero_PART_SRCS ../kdecoration/aerosettings.kcfgc)
+kconfig_add_kcfg_files(aero_PART_SRCS aerostyleconfigdata.kcfgc)
 
-add_library(darkly${QT_MAJOR_VERSION} MODULE ${darkly_PART_SRCS})
+add_library(aero${QT_MAJOR_VERSION} MODULE ${aero_PART_SRCS})
 
 ################# find Qt modules #################
 if(QT_MAJOR_VERSION EQUAL 6)
@@ -66,7 +66,7 @@ else()
 endif()
 
 ################# link Qt libraries #################
-target_link_libraries(darkly${QT_MAJOR_VERSION}
+target_link_libraries(aero${QT_MAJOR_VERSION}
     PRIVATE
     Qt${QT_MAJOR_VERSION}::Core
     Qt${QT_MAJOR_VERSION}::Gui
@@ -75,8 +75,8 @@ target_link_libraries(darkly${QT_MAJOR_VERSION}
     Qt${QT_MAJOR_VERSION}::Quick
 )
 
-if( DARKLY_HAVE_QTQUICK )
-    target_link_libraries(darkly${QT_MAJOR_VERSION}
+if( AERO_HAVE_QTQUICK )
+    target_link_libraries(aero${QT_MAJOR_VERSION}
         PRIVATE
             Qt${QT_MAJOR_VERSION}::QuickWidgets
             KF${QT_MAJOR_VERSION}::CoreAddons
@@ -84,7 +84,7 @@ if( DARKLY_HAVE_QTQUICK )
 endif()
 
 ################# link KDE Frameworks #################
-target_link_libraries(darkly${QT_MAJOR_VERSION}
+target_link_libraries(aero${QT_MAJOR_VERSION}
     PRIVATE
     KF${QT_MAJOR_VERSION}::CoreAddons
     KF${QT_MAJOR_VERSION}::ConfigCore
@@ -95,29 +95,29 @@ target_link_libraries(darkly${QT_MAJOR_VERSION}
 )
 
 if(QT_MAJOR_VERSION STREQUAL "5")
-    target_link_libraries(darkly${QT_MAJOR_VERSION} PRIVATE KF5::ConfigWidgets)
-    if(DARKLY_HAVE_QTQUICK)
-        target_link_libraries(darkly${QT_MAJOR_VERSION} PRIVATE KF5::Kirigami2)
+    target_link_libraries(aero${QT_MAJOR_VERSION} PRIVATE KF5::ConfigWidgets)
+    if(AERO_HAVE_QTQUICK)
+        target_link_libraries(aero${QT_MAJOR_VERSION} PRIVATE KF5::Kirigami2)
     endif()
 else()
-    target_link_libraries(darkly${QT_MAJOR_VERSION} PRIVATE KF6::ColorScheme)
-    if(DARKLY_HAVE_QTQUICK)
-        target_link_libraries(darkly${QT_MAJOR_VERSION} PRIVATE KF6::KirigamiPlatform)
+    target_link_libraries(aero${QT_MAJOR_VERSION} PRIVATE KF6::ColorScheme)
+    if(AERO_HAVE_QTQUICK)
+        target_link_libraries(aero${QT_MAJOR_VERSION} PRIVATE KF6::KirigamiPlatform)
     endif()
 endif()
 
 ################# link internal library #################
-target_link_libraries(darkly${QT_MAJOR_VERSION} PRIVATE darklycommon${QT_MAJOR_VERSION})
+target_link_libraries(aero${QT_MAJOR_VERSION} PRIVATE aerocommon${QT_MAJOR_VERSION})
 
 ################# KDE style integration #################
 if(KF${QT_MAJOR_VERSION}FrameworkIntegration_FOUND)
-    target_link_libraries(darkly${QT_MAJOR_VERSION} PRIVATE KF${QT_MAJOR_VERSION}::Style)
+    target_link_libraries(aero${QT_MAJOR_VERSION} PRIVATE KF${QT_MAJOR_VERSION}::Style)
 endif()
 
 if (WIN32)
     # As stated in https://docs.microsoft.com/en-us/cpp/c-runtime-library/math-constants M_PI only gets defined
     # when if _USE_MATH_DEFINES is defined
-    target_compile_definitions(darkly${QT_MAJOR_VERSION} PRIVATE _USE_MATH_DEFINES _BSD_SOURCE)
+    target_compile_definitions(aero${QT_MAJOR_VERSION} PRIVATE _USE_MATH_DEFINES _BSD_SOURCE)
 endif()
 
 
@@ -127,10 +127,10 @@ if (FOR_FLATPAK)
 else()
     set(LIB_TARGET ${KDE_INSTALL_QTPLUGINDIR}/styles/)
 endif()
-install(TARGETS darkly${QT_MAJOR_VERSION} DESTINATION ${LIB_TARGET})
+install(TARGETS aero${QT_MAJOR_VERSION} DESTINATION ${LIB_TARGET})
 
 if (NOT FOR_FLATPAK)
-    install(FILES darkly.themerc  DESTINATION  ${KDE_INSTALL_DATADIR}/kstyle/themes)
+    install(FILES aero.themerc  DESTINATION  ${KDE_INSTALL_DATADIR}/kstyle/themes)
 endif()
 
 ########### subdirectories ###############

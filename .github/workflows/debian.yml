@@ -1,5 +1,5 @@
 # Debian 13/14
-# Build Darkly from release tag and publish .rpm package
+# Build Aero from release tag and publish .rpm package
 
 on:
   workflow_call:
@@ -44,11 +44,11 @@ jobs:
           fail-on-cache-miss: true
       - name: Extract release tarball
         run: tar xvf ${{ inputs.cache-file-path }}
-      - name: Build Darkly
+      - name: Build Aero
         run: |
           cmake_opts=(
             -B build_kf6
-            -S Darkly-${{inputs.version}}
+            -S Aero-${{inputs.version}}
             -DBUILD_DEBS=ON
           )
           # The floating titlebar effect only compiles with KWin 6.7 or newer
@@ -63,7 +63,7 @@ jobs:
         id: create_deb_package
         run: |
           cd build_kf6; cpack -G DEB -V -DCPACK_THREADS=$(nproc)
-          artifact=$GITHUB_WORKSPACE/Darkly-${{ inputs.version }}/packages/darkly-${{ inputs.version }}_amd64.deb
+          artifact=$GITHUB_WORKSPACE/Aero-${{ inputs.version }}/packages/aero-${{ inputs.version }}_amd64.deb
           source /etc/os-release
           echo "Version codename = $VERSION_CODENAME"
           case $VERSION_CODENAME in
@@ -77,7 +77,7 @@ jobs:
                 VERSION_ID=debian
             ;;
           esac
-          publish_filename="darkly-${{ inputs.version }}_debian${VERSION_ID}_amd64.deb"
+          publish_filename="aero-${{ inputs.version }}_debian${VERSION_ID}_amd64.deb"
           echo "Moving file to $GITHUB_WORKSPACE/$publish_filename"
           mv $artifact $GITHUB_WORKSPACE/$publish_filename
           echo "ARTIFACT=$publish_filename" >> "$GITHUB_ENV"

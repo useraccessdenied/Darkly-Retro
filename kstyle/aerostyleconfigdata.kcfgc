@@ -1,0 +1,6 @@
+File=aero.kcfg
+ClassName=StyleConfigData
+NameSpace=Aero
+Singleton=true
+Mutators=true
+GlobalEnums=true

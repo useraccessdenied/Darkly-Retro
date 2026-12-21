@@ -1,7 +1,7 @@
 # Kubuntu
 # Requires a custom docker container
 # The Dockerfile is inside .github/assets/docker/kubuntu
-# Build Darkly from release tag and publish .deb package
+# Build Aero from release tag and publish .deb package
 
 on:
   workflow_call:
@@ -41,11 +41,11 @@ jobs:
                     kwin-dev libdrm-dev libvulkan-dev libwayland-dev
       - name: Extract release tarball
         run: tar xvf ${{ inputs.cache-file-path }}
-      - name: Build Darkly
+      - name: Build Aero
         run: |
           cmake_opts=(
-            -B Darkly-${{ inputs.version }}/build
-            -S Darkly-${{inputs.version}}
+            -B Aero-${{ inputs.version }}/build
+            -S Aero-${{inputs.version}}
             -DBUILD_DEBS=ON
           )
           # The floating titlebar effect only compiles with KWin 6.7 or newer
@@ -55,13 +55,13 @@ jobs:
             cmake_opts+=(-DWITH_KWIN_EFFECT=OFF)
           fi
           echo "${cmake_opts[@]}"
-          cmake "${cmake_opts[@]}" && cmake --build Darkly-${{ inputs.version }}/build -j$(nproc) && echo "Build completed!" || echo "Build failed!" || exit 1
+          cmake "${cmake_opts[@]}" && cmake --build Aero-${{ inputs.version }}/build -j$(nproc) && echo "Build completed!" || echo "Build failed!" || exit 1
       - name: Build DEB
         id: create_deb_package
         run: |
-          cd Darkly-${{ inputs.version }}/build; cpack -G DEB -V -DCPACK_THREADS=$(nproc)
-          artifact=$GITHUB_WORKSPACE/Darkly-${{ inputs.version }}/packages/darkly-${{ inputs.version }}_amd64.deb
-          publish_filename="darkly-${{ inputs.version }}_kubuntu-${{ env.KUBUNTU_RELEASE }}_amd64.deb"
+          cd Aero-${{ inputs.version }}/build; cpack -G DEB -V -DCPACK_THREADS=$(nproc)
+          artifact=$GITHUB_WORKSPACE/Aero-${{ inputs.version }}/packages/aero-${{ inputs.version }}_amd64.deb
+          publish_filename="aero-${{ inputs.version }}_kubuntu-${{ env.KUBUNTU_RELEASE }}_amd64.deb"
           echo "Moving file to $GITHUB_WORKSPACE/$publish_filename"
           mv $artifact $GITHUB_WORKSPACE/$publish_filename
           echo "ARTIFACT=$publish_filename" >> "$GITHUB_ENV"

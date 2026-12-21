@@ -16,11 +16,11 @@ body:
     validations:
       required: true
   - type: textarea
-    id: version-darkly-release
+    id: version-aero-release
     attributes:
-      label: Darkly theme version
-      description: State the Darkly theme version where you are encountering an issue.
-      placeholder: ".e.g. darkly 0.5.25"
+      label: Aero theme version
+      description: State the Aero theme version where you are encountering an issue.
+      placeholder: ".e.g. aero 0.5.25"
     validations:
       required: true
   - type: textarea

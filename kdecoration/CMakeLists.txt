@@ -1,34 +1,34 @@
-add_definitions(-DTRANSLATION_DOMAIN="darkly_kwin_deco")
+add_definitions(-DTRANSLATION_DOMAIN="aero_kwin_deco")
 
 ################# configuration #################
-configure_file(config-darkly.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-darkly.h )
+configure_file(config-aero.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-aero.h )
 
 ################# includes #################
-include_directories(${CMAKE_SOURCE_DIR}/libdarklycommon)
-include_directories(${CMAKE_BINARY_DIR}/libdarklycommon)
+include_directories(${CMAKE_SOURCE_DIR}/libaerocommon)
+include_directories(${CMAKE_BINARY_DIR}/libaerocommon)
 
 ################# newt target #################
 ### plugin classes
-set(darklydecoration_SRCS
-    darklybutton.cpp
-    darklydecoration.cpp
-    darklyexceptionlist.cpp
-    darklysettingsprovider.cpp
+set(aerodecoration_SRCS
+    aerobutton.cpp
+    aerodecoration.cpp
+    aeroexceptionlist.cpp
+    aerosettingsprovider.cpp
 )
 ### build library
-kconfig_add_kcfg_files(darklydecoration_SRCS darklysettings.kcfgc)
-add_library(darklydecoration MODULE
-    ${darklydecoration_SRCS}
-    ${darklydecoration_config_SRCS}
-    ${darklydecoration_config_PART_FORMS_HEADERS})
+kconfig_add_kcfg_files(aerodecoration_SRCS aerosettings.kcfgc)
+add_library(aerodecoration MODULE
+    ${aerodecoration_SRCS}
+    ${aerodecoration_config_SRCS}
+    ${aerodecoration_config_PART_FORMS_HEADERS})
 
-set_target_properties(darklydecoration PROPERTIES
-    OUTPUT_NAME org.kde.darkly
+set_target_properties(aerodecoration PROPERTIES
+    OUTPUT_NAME org.kde.aero
 )
 
-target_link_libraries(darklydecoration
+target_link_libraries(aerodecoration
      PRIVATE
-        darklycommon6
+        aerocommon6
         KF6::CoreAddons
         KF6::ConfigWidgets
         KF6::GuiAddons
@@ -39,6 +39,6 @@ target_link_libraries(darklydecoration
         Qt6::DBus
         KDecoration3::KDecoration
 )
-install(TARGETS darklydecoration DESTINATION ${KDE_INSTALL_PLUGINDIR}/${KDECORATION_PLUGIN_DIR})
-install(FILES config/darklydecorationconfig.desktop DESTINATION  ${KDE_INSTALL_DATADIR}/kservices6)
+install(TARGETS aerodecoration DESTINATION ${KDE_INSTALL_PLUGINDIR}/${KDECORATION_PLUGIN_DIR})
+install(FILES config/aerodecorationconfig.desktop DESTINATION  ${KDE_INSTALL_DATADIR}/kservices6)
 add_subdirectory(config)

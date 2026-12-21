@@ -1,0 +1,6 @@
+File=aerosettingsdata.kcfg
+ClassName=InternalSettings
+NameSpace=Aero
+Singleton=false
+Mutators=true
+GlobalEnums=true

@@ -1,25 +1,25 @@
 #####  config classes ææææææ
 
-set(darklydecoration_config_SRCS
-  ../darklyexceptionlist.cpp
-    darklyconfigwidget.cpp
-    darklydetectwidget.cpp
-    darklyexceptiondialog.cpp
-    darklyexceptionlistwidget.cpp
-    darklyexceptionmodel.cpp
-    darklyitemmodel.cpp
+set(aerodecoration_config_SRCS
+  ../aeroexceptionlist.cpp
+    aeroconfigwidget.cpp
+    aerodetectwidget.cpp
+    aeroexceptiondialog.cpp
+    aeroexceptionlistwidget.cpp
+    aeroexceptionmodel.cpp
+    aeroitemmodel.cpp
 )
-ki18n_wrap_ui(darklydecoration_config_SRCS
-    ui/darklyconfigurationui.ui
-    ui/darklydetectwidget.ui
-    ui/darklyexceptiondialog.ui
-    ui/darklyexceptionlistwidget.ui
+ki18n_wrap_ui(aerodecoration_config_SRCS
+    ui/aeroconfigurationui.ui
+    ui/aerodetectwidget.ui
+    ui/aeroexceptiondialog.ui
+    ui/aeroexceptionlistwidget.ui
 )
 
-kcoreaddons_add_plugin(kcm_darklydecoration SOURCES kcm_darklydecoration.cpp ${darklydecoration_config_SRCS} INSTALL_NAMESPACE "${KDECORATION_KCM_PLUGIN_DIR}")
-kconfig_add_kcfg_files(kcm_darklydecoration ../darklysettings.kcfgc)
-target_include_directories(kcm_darklydecoration PRIVATE ${CMAKE_SOURCE_DIR}/kdecoration ${CMAKE_BINARY_DIR}/kdecoration/)
-target_link_libraries(kcm_darklydecoration
+kcoreaddons_add_plugin(kcm_aerodecoration SOURCES kcm_aerodecoration.cpp ${aerodecoration_config_SRCS} INSTALL_NAMESPACE "${KDECORATION_KCM_PLUGIN_DIR}")
+kconfig_add_kcfg_files(kcm_aerodecoration ../aerosettings.kcfgc)
+target_include_directories(kcm_aerodecoration PRIVATE ${CMAKE_SOURCE_DIR}/kdecoration ${CMAKE_BINARY_DIR}/kdecoration/)
+target_link_libraries(kcm_aerodecoration
      PUBLIC
         Qt6::Core
         Qt6::Gui
@@ -34,4 +34,4 @@ target_link_libraries(kcm_darklydecoration
         KF6::WindowSystem
         KF6::KCMUtils
 )
-kcmutils_generate_desktop_file(kcm_darklydecoration)
+kcmutils_generate_desktop_file(kcm_aerodecoration)

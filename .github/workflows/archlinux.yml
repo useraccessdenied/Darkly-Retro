@@ -1,5 +1,5 @@
 # Archlinux
-# Build Darkly from release tag and publish .zst package
+# Build Aero from release tag and publish .zst package
 
 on:
   workflow_call:
@@ -33,19 +33,19 @@ jobs:
       - name: Update PKGBUILD file with new checksum and git tag values
         run: |
           # update tag with latest version
-          mkdir /var/tmp/darkly-archlinux
-          cp ${{ env.PKGBUILD }} /var/tmp/darkly-archlinux
-          sed -i "s/.*pkgver=.*/pkgver=${{ inputs.version }}/" /var/tmp/darkly-archlinux/PKGBUILD
+          mkdir /var/tmp/aero-archlinux
+          cp ${{ env.PKGBUILD }} /var/tmp/aero-archlinux
+          sed -i "s/.*pkgver=.*/pkgver=${{ inputs.version }}/" /var/tmp/aero-archlinux/PKGBUILD
       - name: Change permissions of build directory
         run: |
-          chown builduser:builduser -R /var/tmp/darkly-archlinux
+          chown builduser:builduser -R /var/tmp/aero-archlinux
       - name: Generate package checksum
-        run: sudo -u builduser bash -c 'cd /var/tmp/darkly-archlinux; makepkg -g >> PKGBUILD'
+        run: sudo -u builduser bash -c 'cd /var/tmp/aero-archlinux; makepkg -g >> PKGBUILD'
       - name: Build package
         run: |
-          sudo -u builduser bash -c 'cd /var/tmp/darkly-archlinux; makepkg -s --noconfirm'
-          zst_file=$(find /var/tmp/darkly-archlinux -name "*.zst*")
-          publish_filename=darkly-${{ inputs.version }}-x86_64.pkg.zst
+          sudo -u builduser bash -c 'cd /var/tmp/aero-archlinux; makepkg -s --noconfirm'
+          zst_file=$(find /var/tmp/aero-archlinux -name "*.zst*")
+          publish_filename=aero-${{ inputs.version }}-x86_64.pkg.zst
           mv "$zst_file" $publish_filename
           echo "ARTIFACT=$publish_filename" >> "$GITHUB_ENV"
       - name: Upload artifact
