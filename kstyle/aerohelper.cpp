@@ -837,27 +837,50 @@ void Helper::renderButtonFrame(QPainter *painter,
         if (mouseOver || hasFocus) {
             // frameRect.translate( 0, -1 ); feels cheap without animations
 
-            renderBoxShadow(painter, frameRect, 0, 1, 6, radius);
+            if (false) renderBoxShadow(painter, frameRect, 0, 1, 6, radius);
 
         } else
-            renderBoxShadow(painter, frameRect, 0, 1, 3, radius);
+            if (false) renderBoxShadow(painter, frameRect, 0, 1, 3, radius);
     }
 
-    // content
-    if (color.isValid())
-        painter->setBrush(sunken ? focusColor(palette).darker(110) : mouseOver ? color.lighter(hasFocus ? 102 : 105) : color);
-
-    else
-        painter->setBrush(Qt::NoBrush);
-
-    // render
-    painter->drawRoundedRect(frameRect, radius, radius);
-
-    if (isDarkTheme(palette) && enabled)
-        topHighlight(painter, frameRect, radius);
+    // content: Windows 7 style glossy button (hard-split gradient, dark outer + light inner edge)
+    if (color.isValid()) {
+        const bool dark = isDarkTheme(palette);
+        const QColor base = sunken ? focusColor(palette).darker(125) : mouseOver ? color.lighter(hasFocus ? 104 : 112) : color;
+        const qreal r = radius;
+        // outer edge
+        painter->setBrush(dark ? QColor(0, 0, 0, enabled ? 190 : 90) : QColor(35, 45, 60, enabled ? 175 : 70));
+        painter->drawRoundedRect(frameRect, r, r);
+        // inner highlight edge
+        const QRectF inner = frameRect.adjusted(1, 1, -1, -1);
+        painter->setBrush(QColor(255, 255, 255, dark ? 70 : 210));
+        painter->drawRoundedRect(inner, qMax(r - 1, 0.0), qMax(r - 1, 0.0));
+        // glossy body
+        const QRectF body = inner.adjusted(1, 1, -1, -1);
+        QLinearGradient g(body.topLeft(), body.bottomLeft());
+        if (enabled && !sunken) {
+            g.setColorAt(0.0, base.lighter(dark ? 128 : 112));
+            g.setColorAt(0.47, base.lighter(dark ? 108 : 100));
+            g.setColorAt(0.5, base.darker(dark ? 102 : 104));
+            g.setColorAt(1.0, base.darker(dark ? 85 : 108));
+        } else {
+            g.setColorAt(0.0, base.darker(110));
+            g.setColorAt(1.0, base);
+        }
+        painter->setBrush(g);
+        painter->drawRoundedRect(body, qMax(r - 2, 0.0), qMax(r - 2, 0.0));
+        if (enabled && !sunken) { // top sheen
+            QRectF sheen(body.left(), body.top(), body.width(), body.height() * 0.5);
+            QLinearGradient sg(sheen.topLeft(), sheen.bottomLeft());
+            sg.setColorAt(0, QColor(255, 255, 255, dark ? 55 : 120));
+            sg.setColorAt(1, QColor(255, 255, 255, dark ? 8 : 25));
+            painter->setBrush(sg);
+            painter->drawRoundedRect(sheen, qMax(r - 2, 0.0), qMax(r - 2, 0.0));
+        }
+    }
 
     // pressed animation
-    if (mode == AnimationPressed) {
+    if (false && mode == AnimationPressed) {
         QRegion oldRegion(painter->clipRegion());
         // constrain ripple effect area
         painter->setClipRect(frameRect, Qt::IntersectClip);
@@ -876,7 +899,7 @@ void Helper::renderButtonFrame(QPainter *painter,
     }
 
     // pressed button background when animation is done
-    else if (sunken && mouseOver) {
+    else if (false && sunken && mouseOver) {
         // fix kcharselect combobox sunken: use the same background color when combobox is sunken
         const auto fc = focusColor(palette);
         painter->setBrush(alphaColor(fc.darker(200), 0.5));
@@ -1693,19 +1716,17 @@ void Helper::renderSliderHandle(QPainter *painter, const QRect &rect, const QCol
 //______________________________________________________________________________
 void Helper::renderProgressBarGroove(QPainter *painter, const QRect &rect, const QColor &color) const
 {
-    // setup painter
     painter->setRenderHint(QPainter::Antialiasing, true);
-
-    const QRectF baseRect(rect);
-
-    const qreal radius(0.5 * static_cast<qreal>(Metrics::ProgressBar_Thickness));
-
-    // content
-    if (color.isValid()) {
-        painter->setPen(Qt::NoPen);
-        painter->setBrush(color);
-        painter->drawRoundedRect(baseRect, radius, radius);
-    }
+    if (!color.isValid()) return;
+    const QRectF r(rect);
+    painter->setPen(Qt::NoPen);
+    QLinearGradient g(r.topLeft(), r.bottomLeft());
+    g.setColorAt(0, color.lighter(130)); g.setColorAt(0.5, color.lighter(105)); g.setColorAt(0.52, color); g.setColorAt(1, color.lighter(118));
+    painter->setBrush(g);
+    painter->drawRoundedRect(r, 3, 3);
+    painter->setBrush(Qt::NoBrush);
+    painter->setPen(QPen(QColor(255, 255, 255, 70), 1));
+    painter->drawRoundedRect(r.adjusted(0.5, 0.5, -0.5, -0.5), 2.5, 2.5);
 }
 
 //______________________________________________________________________________
@@ -1762,18 +1783,18 @@ void Helper::renderProgressBarBusyContents(QPainter *painter,
 //______________________________________________________________________________
 void Helper::renderScrollBarHandle(QPainter *painter, const QRectF &rect, const QColor &color) const
 {
-    // setup painter
     painter->setRenderHint(QPainter::Antialiasing, true);
-
-    const QRectF baseRect(rect);
-    const qreal radius(0.5 * std::min({baseRect.width(), baseRect.height()}));
-
-    // content
-    if (color.isValid()) {
-        painter->setPen(Qt::NoPen);
-        painter->setBrush(color);
-        painter->drawRoundedRect(baseRect, radius, radius);
-    }
+    if (!color.isValid()) return;
+    const QRectF r(rect);
+    const bool horiz = r.width() > r.height();
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(QColor(20, 30, 45, 150));
+    painter->drawRoundedRect(r, 3.5, 3.5);
+    QRectF in = r.adjusted(1, 1, -1, -1);
+    QLinearGradient g(in.topLeft(), horiz ? in.bottomLeft() : in.topRight());
+    g.setColorAt(0, color.lighter(135)); g.setColorAt(0.5, color.lighter(108)); g.setColorAt(0.52, color); g.setColorAt(1, color.darker(112));
+    painter->setBrush(g);
+    painter->drawRoundedRect(in, 2.5, 2.5);
 }
 
 //______________________________________________________________________________

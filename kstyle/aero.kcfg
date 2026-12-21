@@ -54,8 +54,8 @@
 
     <!-- corner radius -->
     <entry name="CornerRadius" type="Int">
-      <default>9</default>
-      <min>1</min>
+      <default>4</default>
+      <min>0</min>
       <max>16</max>
     </entry>
 
@@ -154,7 +154,7 @@
 
     <!-- views -->
     <entry name="ViewDrawFocusIndicator" type="Bool">
-      <default>true</default>
+      <default>false</default>
     </entry>
 
     <!-- shadows on widgets -->
