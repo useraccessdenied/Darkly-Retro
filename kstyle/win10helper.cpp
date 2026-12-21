@@ -837,27 +837,29 @@ void Helper::renderButtonFrame(QPainter *painter,
         if (mouseOver || hasFocus) {
             // frameRect.translate( 0, -1 ); feels cheap without animations
 
-            renderBoxShadow(painter, frameRect, 0, 1, 6, radius);
+            if (false) renderBoxShadow(painter, frameRect, 0, 1, 6, radius);
 
         } else
-            renderBoxShadow(painter, frameRect, 0, 1, 3, radius);
+            if (false) renderBoxShadow(painter, frameRect, 0, 1, 3, radius);
     }
 
-    // content
-    if (color.isValid())
-        painter->setBrush(sunken ? focusColor(palette).darker(110) : mouseOver ? color.lighter(hasFocus ? 102 : 105) : color);
-
-    else
-        painter->setBrush(Qt::NoBrush);
-
-    // render
-    painter->drawRoundedRect(frameRect, radius, radius);
-
-    if (isDarkTheme(palette) && enabled)
-        topHighlight(painter, frameRect, radius);
+    // content: Windows 10 flat button, 1px border, accent border on hover, tinted fill when pressed
+    if (color.isValid()) {
+        const QColor accent = focusColor(palette);
+        QColor edge = KColorUtils::mix(palette.color(QPalette::Button), palette.color(QPalette::ButtonText), 0.35);
+        QColor fill = color;
+        if (mouseOver && !hasFocus) { fill = KColorUtils::mix(color, accent, 0.10); edge = accent; }
+        if (hasFocus) edge = accent.lighter(115);
+        if (sunken) { fill = KColorUtils::mix(color, accent, 0.28); edge = accent; }
+        if (!enabled) edge.setAlpha(90);
+        painter->setBrush(edge);
+        painter->drawRoundedRect(frameRect, radius, radius);
+        painter->setBrush(fill);
+        painter->drawRoundedRect(frameRect.adjusted(1, 1, -1, -1), qMax(radius - 1, 0.0), qMax(radius - 1, 0.0));
+    }
 
     // pressed animation
-    if (mode == AnimationPressed) {
+    if (false && mode == AnimationPressed) {
         QRegion oldRegion(painter->clipRegion());
         // constrain ripple effect area
         painter->setClipRect(frameRect, Qt::IntersectClip);
@@ -876,7 +878,7 @@ void Helper::renderButtonFrame(QPainter *painter,
     }
 
     // pressed button background when animation is done
-    else if (sunken && mouseOver) {
+    else if (false && sunken && mouseOver) {
         // fix kcharselect combobox sunken: use the same background color when combobox is sunken
         const auto fc = focusColor(palette);
         painter->setBrush(alphaColor(fc.darker(200), 0.5));
@@ -1664,48 +1666,22 @@ void Helper::renderDialContents(QPainter *painter, const QRect &rect, const QCol
 //______________________________________________________________________________
 void Helper::renderSliderHandle(QPainter *painter, const QRect &rect, const QColor &color, const bool focus, bool sunken) const
 {
-    // setup painter
-    painter->setRenderHint(QPainter::Antialiasing, true);
-
-    // copy rect
-    QRectF frameRect(rect);
-    frameRect.adjust(3, 3, -3, -3);
-
-    // shadow
-    if (!sunken) {
-        renderEllipseShadow(painter, frameRect, focus ? QColor(0, 0, 0) : QColor(0, 0, 0), 5, 2, 5, 0, 1, true, 20);
-    }
-
+    Q_UNUSED(focus) Q_UNUSED(sunken)
+    painter->setRenderHint(QPainter::Antialiasing, false);
     painter->setPen(Qt::NoPen);
-
-    // set brush
-    if (color.isValid())
-        painter->setBrush(color);
-    else
-        painter->setBrush(Qt::NoBrush);
-
-    // render
-    painter->drawEllipse(frameRect);
-
-    topHighlight(painter, frameRect, frameRect.width() / 2);
+    painter->setBrush(color.isValid() ? color : QColor(Qt::gray));
+    const QRect c = rect.adjusted(5, 3, -5, -3);
+    painter->drawRect(c);
 }
 
 //______________________________________________________________________________
 void Helper::renderProgressBarGroove(QPainter *painter, const QRect &rect, const QColor &color) const
 {
-    // setup painter
-    painter->setRenderHint(QPainter::Antialiasing, true);
-
-    const QRectF baseRect(rect);
-
-    const qreal radius(0.5 * static_cast<qreal>(Metrics::ProgressBar_Thickness));
-
-    // content
-    if (color.isValid()) {
-        painter->setPen(Qt::NoPen);
-        painter->setBrush(color);
-        painter->drawRoundedRect(baseRect, radius, radius);
-    }
+    if (!color.isValid()) return;
+    painter->setRenderHint(QPainter::Antialiasing, false);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(color);
+    painter->drawRect(rect);
 }
 
 //______________________________________________________________________________
@@ -1762,18 +1738,11 @@ void Helper::renderProgressBarBusyContents(QPainter *painter,
 //______________________________________________________________________________
 void Helper::renderScrollBarHandle(QPainter *painter, const QRectF &rect, const QColor &color) const
 {
-    // setup painter
-    painter->setRenderHint(QPainter::Antialiasing, true);
-
-    const QRectF baseRect(rect);
-    const qreal radius(0.5 * std::min({baseRect.width(), baseRect.height()}));
-
-    // content
-    if (color.isValid()) {
-        painter->setPen(Qt::NoPen);
-        painter->setBrush(color);
-        painter->drawRoundedRect(baseRect, radius, radius);
-    }
+    if (!color.isValid()) return;
+    painter->setRenderHint(QPainter::Antialiasing, false);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(color);
+    painter->drawRect(rect.toAlignedRect());
 }
 
 //______________________________________________________________________________
