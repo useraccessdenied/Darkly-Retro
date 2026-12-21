@@ -843,21 +843,22 @@ void Helper::renderButtonFrame(QPainter *painter,
             renderBoxShadow(painter, frameRect, 0, 1, 3, radius);
     }
 
-    // content
-    if (color.isValid())
-        painter->setBrush(sunken ? focusColor(palette).darker(110) : mouseOver ? color.lighter(hasFocus ? 102 : 105) : color);
-
-    else
-        painter->setBrush(Qt::NoBrush);
-
-    // render
-    painter->drawRoundedRect(frameRect, radius, radius);
-
-    if (isDarkTheme(palette) && enabled)
-        topHighlight(painter, frameRect, radius);
+    // content: macOS Mojave push button: soft vertical gradient, hairline border, tiny shadow
+    if (color.isValid()) {
+        const bool dark = isDarkTheme(palette);
+        QColor base = sunken ? color.darker(dark ? 80 : 110) : mouseOver && !hasFocus ? color.lighter(103) : color;
+        painter->setBrush(dark ? QColor(0, 0, 0, 130) : QColor(0, 0, 0, hasFocus ? 70 : 52));
+        painter->drawRoundedRect(frameRect, radius, radius);
+        const QRectF body = frameRect.adjusted(0.8, 0.8, -0.8, -0.8);
+        QLinearGradient g(body.topLeft(), body.bottomLeft());
+        g.setColorAt(0, base.lighter(hasFocus ? 118 : dark ? 125 : 103));
+        g.setColorAt(1, hasFocus ? base.darker(106) : base.darker(dark ? 92 : 97));
+        painter->setBrush(g);
+        painter->drawRoundedRect(body, radius - 0.8, radius - 0.8);
+    }
 
     // pressed animation
-    if (mode == AnimationPressed) {
+    if (false && mode == AnimationPressed) {
         QRegion oldRegion(painter->clipRegion());
         // constrain ripple effect area
         painter->setClipRect(frameRect, Qt::IntersectClip);
@@ -876,7 +877,7 @@ void Helper::renderButtonFrame(QPainter *painter,
     }
 
     // pressed button background when animation is done
-    else if (sunken && mouseOver) {
+    else if (false && sunken && mouseOver) {
         // fix kcharselect combobox sunken: use the same background color when combobox is sunken
         const auto fc = focusColor(palette);
         painter->setBrush(alphaColor(fc.darker(200), 0.5));
