@@ -334,21 +334,14 @@ void Button::drawTrafficLight(QPainter *painter) const
 
     QColor circle;
     switch (type()) {
-    case DecorationButtonType::Close:
-        circle = window.foreground(KColorScheme::NegativeText).color();
-        break;
-    case DecorationButtonType::Maximize:
-        circle = window.foreground(KColorScheme::PositiveText).color();
-        break;
-    default:
-        circle = window.foreground(KColorScheme::NeutralText).color();
-        break;
+    case DecorationButtonType::Close: circle = QColor(255, 95, 87); break;
+    case DecorationButtonType::Maximize: circle = QColor(40, 200, 64); break;
+    default: circle = QColor(254, 188, 46); break;
     }
-
     if (!isEnabled() || !decoration()->window()->isActive()) {
-        circle = KColorScheme(QPalette::Active, KColorScheme::Button).background(KColorScheme::NormalBackground).color();
+        circle = window.background(KColorScheme::NormalBackground).color().lightness() < 128 ? QColor(90, 90, 92) : QColor(205, 205, 207);
     } else if (isPressed()) {
-        circle = KColorUtils::mix(circle, Qt::black, 0.3);
+        circle = KColorUtils::mix(circle, Qt::black, 0.25);
     }
 
     painter->setPen(Qt::NoPen);
@@ -368,7 +361,7 @@ void Button::drawTrafficLight(QPainter *painter) const
     if (glyphOpacity <= 0)
         return;
 
-    QColor glyph = window.background(KColorScheme::NormalBackground).color();
+    QColor glyph(60, 20, 10, 190);
     glyph.setAlphaF(glyph.alphaF() * glyphOpacity);
 
     QPen pen(glyph);

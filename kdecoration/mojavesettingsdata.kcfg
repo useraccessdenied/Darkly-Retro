@@ -15,7 +15,7 @@
     </entry>
 
     <entry name="FloatingTitlebar" type = "Bool">
-      <default>true</default>
+      <default>false</default>
     </entry>
 
     <!-- shadow -->
@@ -41,7 +41,7 @@
     
     <!-- corner radius -->
     <entry name="CornerRadius" type = "Int">
-      <default>6</default>
+      <default>10</default>
       <min>1</min>
       <max>8</max>
     </entry>
@@ -84,7 +84,7 @@
           <choice name="AlignCenterFullWidth" />
           <choice name="AlignRight" />
       </choices>
-      <default>AlignLeft</default>
+      <default>AlignCenter</default>
     </entry>
 
     <!-- button size -->
@@ -105,21 +105,21 @@
     </entry>
 
     <entry name="DrawTitleBarSeparator" type = "Bool">
-        <default>false</default>
+        <default>true</default>
     </entry>
 
     <entry name="TrafficLights" type = "Bool">
-      <default>false</default>
+      <default>true</default>
     </entry>
 
     <!-- size grip -->
     <entry name="DrawBackgroundGradient" type = "Bool">
-        <default>false</default>
+        <default>true</default>
     </entry>
     
     <!-- highlight -->
     <entry name="DrawHighlight" type = "Bool">
-      <default>true</default>
+      <default>false</default>
     </entry>
 
     <!-- animations -->
