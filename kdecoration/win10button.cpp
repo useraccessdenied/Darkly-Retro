@@ -158,6 +158,43 @@ void Button::drawIcon(QPainter *painter) const
     auto d = qobject_cast<Decoration *>(decoration());
     painter->setRenderHints(QPainter::Antialiasing);
 
+    if (type() == DecorationButtonType::Close || type() == DecorationButtonType::Maximize || type() == DecorationButtonType::Minimize) {
+        const QRectF g = geometry();
+        const QRectF full(g.left(), 0, g.width(), qMax(g.bottom(), d->borderTop() * 1.0));
+        qreal t = isPressed() ? 1.0 : (m_animation->state() == QAbstractAnimation::Running ? m_opacity : (isHovered() ? 1.0 : 0.0));
+        const bool close = type() == DecorationButtonType::Close;
+        QColor glyphColor = d->fontColor();
+        if (t > 0) {
+            QColor bg = close ? QColor(232, 17, 35) : d->fontColor();
+            if (isPressed()) bg = close ? QColor(241, 112, 122) : bg;
+            bg.setAlphaF((close ? 1.0 : (isPressed() ? 0.22 : 0.12)) * t);
+            painter->setPen(Qt::NoPen);
+            painter->setBrush(bg);
+            painter->drawRect(full);
+            if (close) glyphColor = KColorUtils::mix(d->fontColor(), Qt::white, t);
+        }
+        const QPointF c(g.center().x(), (full.top() + full.bottom()) / 2.0);
+        QPen pen(glyphColor, 1.0);
+        pen.setJoinStyle(Qt::MiterJoin); pen.setCapStyle(Qt::FlatCap);
+        painter->setPen(pen); painter->setBrush(Qt::NoBrush);
+        painter->setRenderHint(QPainter::Antialiasing, false);
+        const qreal h = 5; // half glyph size, glyphs are 10px like Windows
+        const QPointF o(qRound(c.x()) + 0.5, qRound(c.y()) + 0.5);
+        if (close) {
+            painter->setRenderHint(QPainter::Antialiasing, true);
+            painter->drawLine(o + QPointF(-h, -h), o + QPointF(h, h));
+            painter->drawLine(o + QPointF(h, -h), o + QPointF(-h, h));
+        } else if (type() == DecorationButtonType::Minimize) {
+            painter->drawLine(o + QPointF(-h, 0), o + QPointF(h, 0));
+        } else if (isChecked()) {
+            painter->drawRect(QRectF(o.x() - h, o.y() - h + 2, 8, 8));
+            painter->drawPolyline(QVector<QPointF>{QPointF(o.x() - h + 2, o.y() - h + 2), QPointF(o.x() - h + 2, o.y() - h), QPointF(o.x() + h, o.y() - h), QPointF(o.x() + h, o.y() + h - 2), QPointF(o.x() + h - 2, o.y() + h - 2)});
+        } else {
+            painter->drawRect(QRectF(o.x() - h, o.y() - h, 2 * h - 1, 2 * h - 1));
+        }
+        return;
+    }
+
     /*
     scale painter so that its window matches QRect( -1, -1, 20, 20 )
     this makes all further rendering and scaling simpler
@@ -508,6 +545,11 @@ void Button::reconfigure()
     switch (type()) {
     case KDecoration3::DecorationButtonType::Spacer:
         setPreferredSize(QSizeF(d->buttonSize() * 0.5, d->buttonSize()));
+        break;
+    case KDecoration3::DecorationButtonType::Close:
+    case KDecoration3::DecorationButtonType::Maximize:
+    case KDecoration3::DecorationButtonType::Minimize:
+        setPreferredSize(QSizeF(d->buttonSize() * 1.7, d->buttonSize()));
         break;
     default:
         setPreferredSize(QSizeF(d->buttonSize(), d->buttonSize()));
